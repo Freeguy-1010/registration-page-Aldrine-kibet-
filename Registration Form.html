@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+>html> lang="en"
+<head>
+<title> Aldrinekibet Registration Forms</title>
+<style>
+body{
+font-family:Arial, sans-serif;
+background-color:#f4f4f4;
+margin:40px;
+}
+.container{
+width;400px;
+margin:auto;
+background-color:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray:
+}
+h2{
+text-align:center;
+color:#333;
+}
+label{
+display:block;
+margin-top:10px
+font-weight:bold;
+}
+input{
+width:95%;
+padding:8px;
+margin-top:5px
+border:1px solid #ccc;
+border-radius:5px;
+}
+button{
+width:100%
+padding:10px
+margin-top:15px
+background-color:#4CAF50;
+color:white;
+border:none;
+border-radius:5px
+cursor:pointer;
+}
+button:hover{
+background-color:#45a049;
+}
+success{
+color:green;
+font-weight:bold;
+margin-top:15px;
+}
+.error{
+color:red;
+font-weight:bold;
+margin-top:15px:
+}
+</style>
+<script>
+function validateForm(){
+var username=document.getElementById("username') .value.trim();
+var password=document.getELementById("password").value;
+var confrimPassword=document.getElementById("confrimPassword').value;
+var email=document.getElementById("email").value.trim();
+var dob=document.getElementById("dob).value;
+
+var message=document.getElementById("message");
+messgae.innerHTML = "";
+message.className="";
+//Validation 1: check for empty fields 
+if (username==""||password==""||confrimPassword==""||email=='"||dob==""){
+message.innerHTML="Error:All fields are required.";
+message.className="'error";
+return false;
+}
+//Validation 2 ;Username length 
+if (username.length<4) {
+message.innerHTML="Error: Username must be atleast 4 characters long";
+messsage.className+"error";
+return false;
+}
+//Validation 3: Password length
+if (password.length< 6){
+meesage.innerHTML="Error: password must be atleast 6 characters long";
+message.className="error";
+return flase;
+}
+//Validation 4: Password match 
+if (Password != confrimPassword){
+message.innerHTML="Error:Password and confirm Password do no match";
+message.className="error";
+return false;
+}
+//Validation 5:Email format 
+var emailpattern=/^[^\s@]=@[^\s@]=\.[^\s@]+$/;
+if (!emailpattern.test(email)){
+message.innerHTML="Error:please enter a valid email address.";
+message.className="error"
+return flse;
+//Success mesage 
+message.innerHTML="Registration successful!";
+message.className="success";
+document.getElementById("registrationForm").reset();
+setTimeout(Function(){
+meesage.innerHTML = "";
+},5000);
+return false;
+}
+</script>
+<h2> Registration page </h2>
+<form id ="registrationForm" onsubmit="return Validateform()";>
+<label for = "username">Username</label>
+<input type ="text" id ="username" placeholder= "Enter Username">
+<label for ="password">password</label>
+<input type="password"id="password" placeholder=Enter password">
+<label for="confrimPassword">Confirm Password</label>
+<input type="password"id="confrimPassword" placeholder="Confirm Password">
+<label for="email">Email Id</label>
+<input type="email" id="email" placeholder="example@email.com">
+<label for="dob">Date of Birth</label>
+<input type="date' id="dob".
+<button type="submit"> Submit</button>
+</form>
+<p id="message"></p>
